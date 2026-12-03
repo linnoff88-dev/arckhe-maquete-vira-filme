@@ -1,11 +1,12 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
+<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Estúdio do filme · maquete-vira-filme</title>
 <style>
-:root{--fundo:#0c0c10;--painel:#15151b;--linha:#26262f;--texto:#ececf1;--fraco:#9a9aa8;--am:#FACC15;--ok:#4ade80}
+:root{--fundo:#0a0a14;--painel:#15151b;--linha:#26262f;--texto:#ececf1;--fraco:#9a9aa8;--am:#6C67BD;--ok:#4ade80}
 *{box-sizing:border-box}
 body{margin:0;background:var(--fundo);color:var(--texto);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:grid;grid-template-columns:230px 1fr;min-height:100vh}
 nav{border-right:1px solid var(--linha);padding:18px 14px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:6px}
@@ -117,8 +118,8 @@ function cenas(){
 function promptClipe(c){
   const herois=P.personagens.map((p,k)=>`Imagem ${k+1}: ${p.nome} (a ficha). ${(p.fatos||[]).join("; ")}.`).join("\n");
   const acao=/salt|cai|corr|queda|pul/i.test(c.acao||"");
-  return acao?`Uma tomada de um filme com atores reais, filmada numa câmera de cinema de verdade. Hiper-realista. Nada de animação ou cara de videogame. O vídeo começa na imagem inicial e continua dela.\n${herois}\n${c.acao}\n[movimento por movimento, com peso e velocidade reais]. Aos [N] segundos, [o grande momento].\nCÂMERA: [lente e movimento]. Plano: ${c.plano||"[plano]"}. Borrão de movimento real, grão fino.\nSOM: [os sons]. Sem música. Sem fala. Sem texto na tela. Duração: ${c.segundos||5} s.`
-  :`Uma tomada de um filme com atores reais, filmada numa câmera de cinema de verdade. Hiper-realista. Nada de animação ou cara de videogame.\nO QUE É CADA REFERÊNCIA\n- Vídeo 1: maquete cinza. Use SÓ para a câmera, o enquadramento e o tempo. As figuras cinzas são bonecos de marcação: não copie o jeito deles.\n${herois}\n- Última imagem: o lugar e o visual.\nA ATUAÇÃO\n${c.acao}\n[pés, braços, respiração, rosto, roupa]. Plano: ${c.plano||"[plano]"}.\nCÂMERA: [lente], [profundidade de campo], borrão de movimento real, grão fino.\nSOM: [os sons do lugar]. Sem música. Sem fala. Sem texto na tela. Duração: ${c.segundos||5} s.`;
+  return acao?`Uma tomada de um filme com atores reais, filmada numa câmera de carckhe de verdade. Hiper-realista. Nada de animação ou cara de videogame. O vídeo começa na imagem inicial e continua dela.\n${herois}\n${c.acao}\n[movimento por movimento, com peso e velocidade reais]. Aos [N] segundos, [o grande momento].\nCÂMERA: [lente e movimento]. Plano: ${c.plano||"[plano]"}. Borrão de movimento real, grão fino.\nSOM: [os sons]. Sem música. Sem fala. Sem texto na tela. Duração: ${c.segundos||5} s.`
+  :`Uma tomada de um filme com atores reais, filmada numa câmera de carckhe de verdade. Hiper-realista. Nada de animação ou cara de videogame.\nO QUE É CADA REFERÊNCIA\n- Vídeo 1: maquete cinza. Use SÓ para a câmera, o enquadramento e o tempo. As figuras cinzas são bonecos de marcação: não copie o jeito deles.\n${herois}\n- Última imagem: o lugar e o visual.\nA ATUAÇÃO\n${c.acao}\n[pés, braços, respiração, rosto, roupa]. Plano: ${c.plano||"[plano]"}.\nCÂMERA: [lente], [profundidade de campo], borrão de movimento real, grão fino.\nSOM: [os sons do lugar]. Sem música. Sem fala. Sem texto na tela. Duração: ${c.segundos||5} s.`;
 }
 function estudio(){
   $("#tela").innerHTML=`<h2>Estúdio</h2><p class="sub">Por cena: duas opções de quadro inicial (escolha uma), o clipe, a tira de conferência e as notas. "Copiar o prompt do clipe" monta o pedido com as fichas e a ação. Ação grande (salto, queda, corrida) sai pelo quadro inicial; close sai com a maquete como referência de câmera.</p>

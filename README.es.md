@@ -2,7 +2,7 @@
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
-[![maquete-vira-filme](guia/assets/banner-es.jpg)](https://inematds.github.io/maquete-vira-filme/guia/es/)
+[![maquete-vira-filme](guia/assets/capa/capa.png)](https://linnoff88-dev.github.io/arckhe-maquete-vira-filme/guia/es/)
 
 ## Qué es
 
@@ -15,12 +15,12 @@ Deja de pedirle la película entera al generador de video. En este kit gratuito,
 - **el Estudio de la película** (`estudio/`): app en tu computadora para personajes, escenas, cuadros iniciales A/B, clips, lista de cortes y los prompts;
 - **los 12 pasos con los prompts listos** en portugués (`PROMPTS.md`), de la ficha del personaje al sonido.
 
-Tú decides y apruebas; quien escribe el código y corre Blender es Claude Code o Codex. Guía completa: https://inematds.github.io/maquete-vira-filme/guia/es/
+Tú decides y apruebas; quien escribe el código y corre Blender es Claude Code o Codex. Guía completa: https://linnoff88-dev.github.io/arckhe-maquete-vira-filme/guia/es/
 
 ## Para empezar: pega este pedido en Claude Code (o en Codex)
 
 ```text
-Lee el repositorio https://github.com/inematds/maquete-vira-filme (README, PROMPTS.md, blender/maquete.py y exemplos/a-ponte/cenas.json). Verifica que Blender y ffmpeg estén instalados y dime las versiones. Corre las pruebas (python3 -m unittest discover -s testes). Después pregúntame la historia de mi película en una frase y las escenas, escribe mi cenas.json, corre valida_cenas.py y la maqueta con --escala 0.5, y muéstrame un cuadro de cada escena. ESPERA mi OK antes de generar clips. No instales ni descargues nada sin mi sí.
+Lee el repositorio https://github.com/linnoff88-dev/arckhe-maquete-vira-filme (README, PROMPTS.md, blender/maquete.py y exemplos/a-ponte/cenas.json). Verifica que Blender y ffmpeg estén instalados y dime las versiones. Corre las pruebas (python3 -m unittest discover -s testes). Después pregúntame la historia de mi película en una frase y las escenas, escribe mi cenas.json, corre valida_cenas.py y la maqueta con --escala 0.5, y muéstrame un cuadro de cada escena. ESPERA mi OK antes de generar clips. No instales ni descargues nada sin mi sí.
 ```
 
 ## El proceso, de principio a fin
@@ -84,13 +84,13 @@ Medido aquí (Blender 4.0.2, solo CPU): las 4 escenas del ejemplo, con clips, en
 - **Equivocarse cuesta poco.** Corregir una cámara en la maqueta toma segundos y no gasta nada; corregir en un clip pagado cuesta otro clip.
 - **Muñeco sin piernas.** El generador copia todo movimiento que ve: una pierna rígida en la maqueta se vuelve una carrera rígida en la película. Por eso los muñecos solo se deslizan, y en acción grande el clip empieza por el cuadro inicial, sin la maqueta.
 
-## Otros kits de película del INEMA
+## Otros kits de película del ARCKHÉ AI
 
 | kit | cuándo usar |
 |---|---|
-| [filme-blender-claude](https://github.com/inematds/filme-blender-claude) | toda la película sale de Blender, en 3D, sin generador de video |
+| [filme-blender-claude](https://github.com/linnoff88-dev/filme-blender-claude) | toda la película sale de Blender, en 3D, sin generador de video |
 | **maquete-vira-filme** (este) | película con aspecto de filmación real: Blender solo planifica, la IA da el visual |
 
 ## Licencia
 
-MIT. Los prompts, el código, el ejemplo y la prueba son del INEMA.
+MIT. Los prompts, el código, el ejemplo y la prueba son del ARCKHÉ AI.

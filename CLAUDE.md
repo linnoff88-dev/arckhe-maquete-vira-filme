@@ -1,6 +1,6 @@
 # CLAUDE.md — maquete-vira-filme
 
-Kit "maquete vira filme": o Blender monta a maquete cinza (câmera e lugar de cada coisa), a ficha guarda o rosto, o gerador de imagem/vídeo só pinta por cima. Autor dos commits: `inematds <inematds@gmail.com>`.
+Kit "maquete vira filme": o Blender monta a maquete cinza (câmera e lugar de cada coisa), a ficha guarda o rosto, o gerador de imagem/vídeo só pinta por cima. Autor dos commits: `linnoff88-dev <linnoff88-dev@gmail.com>`.
 
 - Prompts: edite só `metodo/metodo.json` e rode `python3 ferramentas/gera_prompts.py` (o teste barra PROMPTS.md desatualizado).
 - Antes de abrir o Blender: `python3 ferramentas/valida_cenas.py cenas.json`. Quadros aprovados antes de `--clipes`.

@@ -10,7 +10,7 @@ o cenário em cinza liso e, para cada cena:
 Roda sem janela, no Blender 4.x ou 5.x:
     blender -b --factory-startup -P blender/maquete.py -- exemplos/a-ponte/cenas.json saida/ [--clipes] [--escala 0.5]
 
-Motor de render: Workbench (cinza, rápido, sem placa de vídeo). Kit maquete-vira-filme (INEMA), licença MIT.
+Motor de render: Workbench (cinza, rápido, sem placa de vídeo). Kit maquete-vira-filme (ARCKHÉ AI), licença MIT.
 """
 import json
 import math

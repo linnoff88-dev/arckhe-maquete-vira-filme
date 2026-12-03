@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Estúdio do filme — servidor local, só biblioteca padrão do Python. Kit maquete-vira-filme (INEMA), MIT.
+"""Estúdio do filme — servidor local, só biblioteca padrão do Python. Kit maquete-vira-filme (ARCKHÉ AI), MIT.
 
     python3 estudio/servidor.py          (porta 4870)    →  abra http://127.0.0.1:4870
     python3 estudio/servidor.py 5000     (outra porta)

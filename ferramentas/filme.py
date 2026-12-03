@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""filme.py — as contas do filme com o ffmpeg, sem IA nenhuma. Kit maquete-vira-filme (INEMA), MIT.
+"""filme.py — as contas do filme com o ffmpeg, sem IA nenhuma. Kit maquete-vira-filme (ARCKHÉ AI), MIT.
 
 Subcomandos:
   clipe  PASTA_QUADROS SAIDA.mp4 [--fps 24]

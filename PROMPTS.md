@@ -113,14 +113,14 @@ Me mostre um quadro de cada cena (maquete/<id>-quadro.png) e ESPERE o meu OK ant
 ### Foto do lugar
 
 ```text
-A imagem 1 é uma maquete cinza feita no Blender. Transforme numa foto de filme realista, de cinema. Mantenha exatamente a câmera ([lente], [altura da câmera], [para onde olha]) e a disposição da imagem 1. Tire qualquer figura: SEM pessoas, SEM animais. O lugar: [o lugar], parecido com a imagem 2, [3 a 5 coisas dele: materiais, objetos, clima]. [a luz e o clima], com a cor da imagem 3. Hiper-realista, sem texto.
+A imagem 1 é uma maquete cinza feita no Blender. Transforme numa foto de filme realista, de carckhe. Mantenha exatamente a câmera ([lente], [altura da câmera], [para onde olha]) e a disposição da imagem 1. Tire qualquer figura: SEM pessoas, SEM animais. O lugar: [o lugar], parecido com a imagem 2, [3 a 5 coisas dele: materiais, objetos, clima]. [a luz e o clima], com a cor da imagem 3. Hiper-realista, sem texto.
 ```
 
 ### Trocar o estilo do filme inteiro
 
 ```text
 Mesma foto do lugar, outro estilo: troque só a última frase por uma destas e gere de novo.
-- Cinema: 'pintura de cenário de filme épico, luz dourada de amanhecer, raios de luz na névoa, contraste profundo'.
+- Carckhe: 'pintura de cenário de filme épico, luz dourada de amanhecer, raios de luz na névoa, contraste profundo'.
 - Animação desenhada: 'fundo pintado à mão de longa de animação, guache e aquarela, cores vivas, contorno fino'.
 - Massinha: 'maquete de stop-motion em massinha, marcas de dedo, luz de estúdio quente, profundidade de campo curta'.
 - Neon: 'arte conceitual neon à noite na chuva, bordas com luz magenta e ciano, névoa azul-petróleo'.
@@ -138,7 +138,7 @@ Mesma foto do lugar, outro estilo: troque só a última frase por uma destas e g
 ### Quadro inicial
 
 ```text
-Foto de filme realista, de cinema, de um [gênero]. A imagem 1 é uma maquete cinza do Blender: mantenha exatamente a câmera ([lente], [onde a câmera está], [para onde olha]) e a disposição. As figuras cinzas são bonecos de marcação: não copie a forma nem a cor deles. A imagem 2 é o herói: a mesma pessoa da ficha, mesmo rosto, mesmo cabelo, mesma roupa ([a roupa]). A imagem 3 é [o bicho]: o mesmo animal da ficha. O lugar: [o lugar e a luz]. O momento: [a ação congelada no meio do movimento, com peso real]. Hiper-realista, borrão de movimento de verdade, grão fino de filme, sem texto.
+Foto de filme realista, de carckhe, de um [gênero]. A imagem 1 é uma maquete cinza do Blender: mantenha exatamente a câmera ([lente], [onde a câmera está], [para onde olha]) e a disposição. As figuras cinzas são bonecos de marcação: não copie a forma nem a cor deles. A imagem 2 é o herói: a mesma pessoa da ficha, mesmo rosto, mesmo cabelo, mesma roupa ([a roupa]). A imagem 3 é [o bicho]: o mesmo animal da ficha. O lugar: [o lugar e a luz]. O momento: [a ação congelada no meio do movimento, com peso real]. Hiper-realista, borrão de movimento de verdade, grão fino de filme, sem texto.
 ```
 
 **Confira:** Aprove todo quadro inicial com pessoa antes de gerar o clipe.
@@ -153,7 +153,7 @@ Foto de filme realista, de cinema, de um [gênero]. A imagem 1 é uma maquete ci
 ### Clipe de close
 
 ```text
-Uma tomada de um filme de [gênero] com atores reais, filmada numa câmera de cinema de verdade. Hiper-realista. Nada de animação ou cara de videogame.
+Uma tomada de um filme de [gênero] com atores reais, filmada numa câmera de carckhe de verdade. Hiper-realista. Nada de animação ou cara de videogame.
 O QUE É CADA REFERÊNCIA
 - Vídeo 1: uma maquete cinza. Use SÓ para a câmera, o enquadramento e o tempo: [lente, movimento da câmera, quem está onde]. As figuras cinzas são bonecos parados de marcação: não copie o jeito deles nem mostre corpo duro, deslizando ou congelado.
 - Imagem 1: o rosto do herói. Imagem 2: o corpo e a roupa do herói. Imagem 3: [o bicho].
@@ -177,7 +177,7 @@ SOM: [os sons do lugar e da ação]. Sem música. Sem fala. Sem texto na tela.
 ### Clipe de ação
 
 ```text
-Uma tomada de um filme de [gênero] com atores reais, filmada numa câmera de cinema de verdade. Hiper-realista. Nada de animação ou cara de videogame. O vídeo começa na imagem inicial e continua dela. A imagem 1 é o rosto do herói. A imagem 2 é [o bicho]. [A imagem 3 é a vista onde a tomada termina.]
+Uma tomada de um filme de [gênero] com atores reais, filmada numa câmera de carckhe de verdade. Hiper-realista. Nada de animação ou cara de videogame. O vídeo começa na imagem inicial e continua dela. A imagem 1 é o rosto do herói. A imagem 2 é [o bicho]. [A imagem 3 é a vista onde a tomada termina.]
 [a ação, movimento por movimento, com peso e velocidade reais]. Aos [N] segundos, [o grande momento].
 CÂMERA: [lente e movimento: começo, meio, fim]. Borrão de movimento real, grão fino.
 SOM: [os sons]. Sem música. Sem fala. Sem texto na tela.

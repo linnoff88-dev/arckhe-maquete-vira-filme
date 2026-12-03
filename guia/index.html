@@ -4,33 +4,34 @@
 -->
 <html lang="pt-BR">
 <head>
+<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Maquete vira filme: o Blender monta a cena, a ficha guarda o rosto, a IA só pinta</title>
-<meta name="description" content="Kit grátis do INEMA. O Blender monta uma maquete cinza de cada cena, a ficha guarda o rosto do personagem e o gerador de imagem e de vídeo só pinta por cima: o mesmo rosto em todas as cenas e a câmera que você escolheu.">
+<meta name="description" content="Kit grátis do ARCKHÉ AI. O Blender monta uma maquete cinza de cada cena, a ficha guarda o rosto do personagem e o gerador de imagem e de vídeo só pinta por cima: o mesmo rosto em todas as cenas e a câmera que você escolheu.">
 <meta property="og:title" content="Maquete vira filme: o Blender dirige, a IA filma">
-<meta property="og:description" content="O mesmo rosto em todas as cenas e a câmera que você escolheu. Kit grátis no inema.club, direto na internet.">
-<meta property="og:image" content="https://inematds.github.io/maquete-vira-filme/guia/assets/banner.jpg">
+<meta property="og:description" content="O mesmo rosto em todas as cenas e a câmera que você escolheu. Kit grátis no https://linnoff88-dev.github.io/arckhe-maquete-vira-filme, direto na internet.">
+<meta property="og:image" content="https://linnoff88-dev.github.io/arckhe-maquete-vira-filme/../capa/capa.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#0c0c10; --bg2:#14141b; --card:#16161e; --line:#272730; --dash:#4b4b5a;
-    --txt:#e9e9ee; --mut:#9a9aa6;
-    --fill:#FACC15; --tinta:#1a1206;      /* amarelo como preenchimento + letra sobre ele */
-    --amb-t:#FACC15;                      /* amarelo como letra: só no escuro */
-    --link:#FACC15; --foco:#FACC15;
-    --dica:#16161e; --dica-b:#FACC15;
-    --sky:#38bdf8; --pro:#cbd5e1;
+    --bg:#0a0a14; --bg2:#14141f; --card:#1a1a2e; --line:#26263a; --dash:#4b4b5a;
+    --txt:#e8e6e0; --mut:#9a97a8;
+    --fill:#6C67BD; --tinta:#0a0a14;      /* amarelo como preenchimento + letra sobre ele */
+    --amb-t:#6C67BD;                      /* amarelo como letra: só no escuro */
+    --link:#6C67BD; --foco:#6C67BD;
+    --dica:#1a1a2e; --dica-b:#6C67BD;
+    --sky:#697B93; --pro:#cbd5e1;
     color-scheme:dark;
   }
   body.light{
-    --bg:#f6f7f9; --bg2:#eceef2; --card:#ffffff; --line:#e1e3ea; --dash:#b4b7c4;
+    --bg:#0a0a14; --bg2:#14141f; --card:#ffffff; --line:#e1e3ea; --dash:#b4b7c4;
     --txt:#1a1a22; --mut:#5b5b68;
-    --amb-t:#1a1a22; --link:#854d0e; --foco:#1a1a22;
-    --dica:#FEF9C3; --dica-b:#EAB308;
-    --sky:#0369a1; --pro:#b45309;
+    --amb-t:#1a1a22; --link:#6C67BD; --foco:#1a1a22;
+    --dica:#6C67BD; --dica-b:#6C67BD;
+    --sky:#697B93; --pro:#b45309;
     color-scheme:light;
   }
   *{box-sizing:border-box}
@@ -40,7 +41,7 @@
   h1,h2,h3{font-family:Sora,system-ui,sans-serif;margin:0;line-height:1.12;letter-spacing:-.02em}
   p{margin:0}
   a{color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
-  body.light a{text-decoration-color:#FACC15;text-decoration-thickness:3px}
+  body.light a{text-decoration-color:#6C67BD;text-decoration-thickness:3px}
   :focus-visible{outline:2px solid var(--foco);outline-offset:3px;border-radius:4px}
   svg{flex:none}
   .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
@@ -52,7 +53,7 @@
   .topo .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px}
   .topo a{text-decoration:none;font:600 .875rem Sora,sans-serif}
   .marca{display:inline-flex;align-items:center;gap:7px}
-  .marca .inema{color:var(--sky)} .marca .pro{color:var(--pro)} .marca .sep{color:var(--mut);opacity:.6}
+  .marca .arckhe{color:var(--sky)} .marca .pro{color:var(--pro)} .marca .sep{color:var(--mut);opacity:.6}
   .lang{display:inline-flex;gap:2px}
   .lang a{color:var(--mut);padding:.35em .55em;border-radius:6px}
   .lang a.on{color:var(--txt);background:var(--bg2)}
@@ -61,11 +62,11 @@
   .hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:48px;align-items:center;padding-top:40px;padding-bottom:56px}
   .hero h1{letter-spacing:-.03em}
   .nome{display:inline-block;font:800 .9375rem/1.2 Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--amb-t);margin-bottom:14px}
-  body.light .nome{background:linear-gradient(transparent 55%,#FACC15 55%);padding:0 .25em}
+  body.light .nome{background:linear-gradient(transparent 55%,#6C67BD 55%);padding:0 .25em}
   .manchete{display:block;font-size:clamp(2.3rem,5.2vw,3.6rem);font-weight:800;line-height:1.04}
   .manchete .l{display:block;text-wrap:balance}
   .manchete em{font-style:normal;color:var(--amb-t)}
-  body.light .manchete em{background:linear-gradient(transparent 62%,#FACC15 62%)}
+  body.light .manchete em{background:linear-gradient(transparent 62%,#6C67BD 62%)}
   .lead{font-size:clamp(1.09rem,1.5vw,1.22rem);line-height:1.55;margin-top:18px;max-width:33em}
   .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
   .btn{display:inline-flex;align-items:center;justify-content:center;gap:.55em;min-height:50px;padding:.7em 1.3em;border-radius:10px;border:1px solid var(--fill);background:var(--fill);color:var(--tinta);font:800 1rem Sora,sans-serif;text-decoration:none;cursor:pointer}
@@ -158,7 +159,7 @@
   footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justify-content:space-between}
   footer nav{display:flex;flex-wrap:wrap;gap:6px 18px}
   footer a{color:var(--mut)}
-  footer a.inema{color:var(--sky)}
+  footer a.arckhe{color:var(--sky)}
   .tema{background:transparent;border:1px solid var(--line);color:var(--mut);border-radius:10px;min-height:40px;padding:.4em .9em;font:600 .875rem Sora,sans-serif;cursor:pointer}
 
   @media (max-width:900px){
@@ -195,7 +196,7 @@
   .marcao{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;margin-bottom:16px}
   .marcao .vigia{font:800 clamp(2rem,4.4vw,2.9rem)/1 Sora,sans-serif;letter-spacing:-.01em;text-transform:uppercase;color:var(--azul)}
   .marcao .esp{font:800 clamp(1.1rem,2vw,1.35rem)/1.1 Sora,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--amb-t)}
-  body.light .marcao .esp{background:linear-gradient(transparent 55%,#FACC15 55%);padding:0 .2em}
+  body.light .marcao .esp{background:linear-gradient(transparent 55%,#6C67BD 55%);padding:0 .2em}
   .manchete{font-size:clamp(2.1rem,4.6vw,3.2rem)}
   .banner{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.35)}
   .banner img,.largo img,.pub img{display:block;width:100%;height:auto}
@@ -277,12 +278,12 @@
   .lnk{stroke:var(--mut);stroke-width:2;opacity:.45;stroke-dasharray:3 5}
   .lb{font:600 11.5px Sora,sans-serif;fill:var(--mut)}
   .ping{font:700 12px Sora,sans-serif;fill:var(--amb)}
-  body.light .ping{fill:#854d0e}
-  .tok{fill:var(--amb)} body.light .tok{fill:#EAB308}
+  body.light .ping{fill:#6C67BD}
+  .tok{fill:var(--amb)} body.light .tok{fill:#6C67BD}
   .ring{fill:none;stroke:var(--amb);stroke-width:2;opacity:0}
   .falha{font:600 11.5px Sora,sans-serif;fill:var(--bad)}  /* v2.2: duas imagens à direita no topo (banner ao lado do título, hero ao lado do botão) */
-  :root{--amb:#FACC15;--bad:#F0918A;--nd:#1b1b24;--ndon:#2a2410}
-  body.light{--amb:#a16207;--bad:#A83426;--nd:#ffffff;--ndon:#FEF9C3}
+  :root{--amb:#6C67BD;--bad:#F0918A;--nd:#1b1b24;--ndon:#2a2410}
+  body.light{--amb:#6C67BD;--bad:#A83426;--nd:#ffffff;--ndon:#6C67BD}
   .hero .wrap{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);grid-template-areas:"top f2" "bot f1";column-gap:44px;row-gap:26px;align-items:center}
   .h-top{grid-area:top}.h-bot{grid-area:bot}
   .hero .f1,.hero .f2{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.35)}
@@ -361,9 +362,9 @@
 
 <div class="topo"><div class="wrap">
   <span class="marca">
-    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <a class="arckhe" href="https://linnoff88-dev.github.io/arckhe-maquete-vira-filme" target="_blank" rel="noopener">ARCKHÉ AI</a>
     <span class="sep" aria-hidden="true">-</span>
-    <a class="pro" href="https://inema.pro" target="_blank" rel="noopener">PRO</a>
+    <a class="pro" href="https://linnoff88-dev.github.io/arckhe-maquete-vira-filme" target="_blank" rel="noopener">PRO</a>
   </span>
   <nav class="menu" aria-label="Seções">
     <a href="#jeitos">3 movimentos</a><a href="#importantes">Questões</a><a href="#comecar">Na prática</a><a href="#video">Vídeos</a><a href="#prova">Medido</a>
@@ -384,7 +385,7 @@
     </h1>
     <p class="lead">Pare de pedir o filme inteiro para a IA de vídeo: o rosto do personagem muda e a câmera vai para onde ela quer. Aqui o Blender, um programa de 3D grátis, monta uma maquete cinza de cada cena, e o gerador só pinta por cima. O rosto fica muito mais estável com uma ficha que vai em todo pedido, e a câmera fica decidida antes de você pagar um clipe.</p>
   </div>
-  <figure class="f2"><img src="assets/banner.jpg" alt="Maquete vira filme: o Blender dirige, a IA filma" width="1400" height="788"></figure>
+  <figure class="f2"><img src="../capa/capa.png" alt="Maquete vira filme: o Blender dirige, a IA filma" width="1400" height="788"></figure>
   <div class="h-bot">
     <div class="cta">
       <a class="btn" href="#comecar">Copiar o pedido e começar
@@ -437,7 +438,7 @@
 
 <!-- ========== COMO FUNCIONA ========== -->
 <section id="passos"><div class="wrap">
-  <figure class="largo topo-sec"><img src="assets/banner-grade.jpg" alt="Os passos do método maquete vira filme: ficha, maquete, foto do lugar, clipe, conferência e som" loading="lazy" width="1400" height="788"></figure>
+  <figure class="largo topo-sec"><img src="assets/../capa/capa.png" alt="Os passos do método maquete vira filme: ficha, maquete, foto do lugar, clipe, conferência e som" loading="lazy" width="1400" height="788"></figure>
   <hr class="risco">
   <p class="kicker">Como funciona</p>
   <h2>Do roteiro ao filme, em 5 passos</h2>
@@ -451,7 +452,7 @@
     <article class="passo">
       <header><span class="n">2</span><h3>Escreva as cenas e veja a maquete</h3></header>
       <div class="quem"><span class="tag">Você</span><p>Conta a história em uma frase e cada cena em uma linha: o lugar, o que acontece, de onde a câmera olha.</p></div>
-      <div class="quem"><span class="tag ia">A IA</span><p>Transforma as frases no arquivo das cenas, confere as regras de cinema e manda o Blender montar a maquete cinza.</p></div>
+      <div class="quem"><span class="tag ia">A IA</span><p>Transforma as frases no arquivo das cenas, confere as regras de carckhe e manda o Blender montar a maquete cinza.</p></div>
       <p class="porque"><span>Por quê</span>Mudar uma câmera aqui leva segundos e não custa nada. Mudar depois custa outro clipe pago.</p>
     </article>
     <article class="passo">
@@ -595,7 +596,7 @@
       <h3>O kit não promete</h3>
       <ul class="lista">
         <li><div><strong>Gerar o clipe por você.</strong><span>O clipe sai no seu gerador de vídeo. Nós não geramos clipe para este kit; ele traz a maquete, os pedidos e as conferências.</span></div></li>
-        <li><div><strong>Filme bonito em 3D.</strong><span>A maquete é cinza de propósito. Para o filme inteiro em 3D, veja o kit <a href="https://inematds.github.io/filme-blender-claude/guia/" target="_blank" rel="noopener">filme-blender-claude</a>.</span></div></li>
+        <li><div><strong>Filme bonito em 3D.</strong><span>A maquete é cinza de propósito. Para o filme inteiro em 3D, veja o kit <a href="https://linnoff88-dev.github.io/arckhe-maquete-vira-filme/guia/" target="_blank" rel="noopener">filme-blender-claude</a>.</span></div></li>
         <li><div><strong>Rosto perfeito sempre.</strong><span>A ficha ajuda muito, mas ainda vale gerar duas opções e escolher.</span></div></li>
         <li><div><strong>Usar o rosto de outra pessoa.</strong><span>Só as suas fotos, do seu bicho ou personagem inventado; voz só de quem aparece, com permissão.</span></div></li>
       </ul>
@@ -618,13 +619,13 @@
       <button class="btn" id="copiar" type="button">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span id="copiarTxt">Copiar o pedido</span></button>
     </div>
-<pre id="pedidoTxt">Leia o repositório https://github.com/inematds/maquete-vira-filme (README, PROMPTS.md, blender/maquete.py e exemplos/a-ponte/cenas.json). Confira se o Blender e o ffmpeg estão instalados e me diga as versões; se faltar algum, me diga como instalar e espere. Rode os testes do kit (python3 -m unittest discover -s testes). Depois me pergunte a história do meu filme em uma frase, os personagens e as cenas (lugar, o que acontece, de onde a câmera olha). Escreva o meu cenas.json, rode o valida_cenas.py, monte a maquete com --escala 0.5 e me mostre um quadro de cada cena. ESPERE o meu OK antes de gerar os clipes cinzas. Depois me guie pelos 12 passos do PROMPTS.md, preenchendo os pedidos com o meu filme. Não instale nem baixe nada sem o meu sim.</pre>
+<pre id="pedidoTxt">Leia o repositório https://github.com/linnoff88-dev/arckhe-maquete-vira-filme (README, PROMPTS.md, blender/maquete.py e exemplos/a-ponte/cenas.json). Confira se o Blender e o ffmpeg estão instalados e me diga as versões; se faltar algum, me diga como instalar e espere. Rode os testes do kit (python3 -m unittest discover -s testes). Depois me pergunte a história do meu filme em uma frase, os personagens e as cenas (lugar, o que acontece, de onde a câmera olha). Escreva o meu cenas.json, rode o valida_cenas.py, monte a maquete com --escala 0.5 e me mostre um quadro de cada cena. ESPERE o meu OK antes de gerar os clipes cinzas. Depois me guie pelos 12 passos do PROMPTS.md, preenchendo os pedidos com o meu filme. Não instale nem baixe nada sem o meu sim.</pre>
   </div>
   <span class="vh" id="aviso" role="status" aria-live="polite"></span>
   <div class="cartoes3">
-    <div class="bloco"><h3>Quer só entender, sem instalar?</h3><p class="mut">Os 12 passos, com os pedidos prontos em português, estão no <a href="https://github.com/inematds/maquete-vira-filme/blob/main/PROMPTS.md" target="_blank" rel="noopener">PROMPTS.md</a>: dá para ler direto no navegador.</p></div>
-    <div class="bloco"><h3>Onde baixar?</h3><p class="mut">Não há instalador: é uma pasta com scripts pequenos. Está no repositório <a href="https://github.com/inematds/maquete-vira-filme" target="_blank" rel="noopener">github.com/inematds/maquete-vira-filme</a>; a sua IA baixa com o pedido acima.</p></div>
-    <div class="bloco"><h3>É técnico?</h3><p class="mut">Comandos, arquivos, o Estúdio do filme e os testes estão na página técnica do projeto, o <a href="https://github.com/inematds/maquete-vira-filme#instalação-técnica" target="_blank" rel="noopener">README</a>.</p></div>
+    <div class="bloco"><h3>Quer só entender, sem instalar?</h3><p class="mut">Os 12 passos, com os pedidos prontos em português, estão no <a href="https://github.com/linnoff88-dev/arckhe-maquete-vira-filme/blob/main/PROMPTS.md" target="_blank" rel="noopener">PROMPTS.md</a>: dá para ler direto no navegador.</p></div>
+    <div class="bloco"><h3>Onde baixar?</h3><p class="mut">Não há instalador: é uma pasta com scripts pequenos. Está no repositório <a href="https://github.com/linnoff88-dev/arckhe-maquete-vira-filme" target="_blank" rel="noopener">github.com/linnoff88-dev/arckhe-maquete-vira-filme</a>; a sua IA baixa com o pedido acima.</p></div>
+    <div class="bloco"><h3>É técnico?</h3><p class="mut">Comandos, arquivos, o Estúdio do filme e os testes estão na página técnica do projeto, o <a href="https://github.com/linnoff88-dev/arckhe-maquete-vira-filme#instalação-técnica" target="_blank" rel="noopener">README</a>.</p></div>
   </div>
 </div></div></section>
 
@@ -639,12 +640,12 @@
 <!-- ========== MEDIDO ========== -->
 <section id="prova"><div class="wrap">
   <p class="kicker">Medido</p>
-  <h2>Medido no computador da INEMA, em 03/12/2026</h2>
+  <h2>Medido no computador da ARCKHÉ AI, em 03/12/2026</h2>
   <div class="numeros">
     <div class="numero"><b>57 s</b><span>para montar a maquete das 4 cenas do exemplo, com os quadros, os quadros vazios e os clipes cinzas, só no processador.</span></div>
     <div class="numero"><b>17 s</b><span>de filme no exemplo "A ponte": 4 cenas de 3 a 5 segundos: o rosto de perto, a corrida vista de longe, o salto e o abrigo.</span></div>
     <div class="numero"><b>0,5 GB</b><span>de memória no máximo durante a maquete, num computador Linux. Cabe num notebook comum.</span></div>
-    <div class="numero"><b>17 de 17</b><span>testes do kit passando: maquete, regras de cinema, tira, montagem, som e o Estúdio do filme.</span></div>
+    <div class="numero"><b>17 de 17</b><span>testes do kit passando: maquete, regras de carckhe, tira, montagem, som e o Estúdio do filme.</span></div>
   </div>
   <figure class="largo m"><img src="assets/folha-quadros.jpg" alt="As 4 cenas da maquete do exemplo: o close, a corrida, o salto e o abrigo" loading="lazy" width="1280" height="720"></figure>
   <p class="sub">Medido no Blender 4.0.2, sem placa de vídeo. O passo do clipe no gerador de vídeo não foi feito nem medido aqui: ele fica no gerador que você usa.</p>
@@ -666,7 +667,7 @@
 <!-- ========== FECHO ========== -->
 <section class="fecho"><div class="wrap">
   <h2>E você: o que mais te irrita no vídeo de IA, o rosto que muda ou a câmera que foge?</h2>
-  <p>Venha contar e ver outros kits grátis no <a href="https://inema.club" target="_blank" rel="noopener">inema.club</a>, direto na internet.</p>
+  <p>Venha contar e ver outros kits grátis no <a href="https://linnoff88-dev.github.io/arckhe-maquete-vira-filme" target="_blank" rel="noopener">https://linnoff88-dev.github.io/arckhe-maquete-vira-filme</a>, direto na internet.</p>
   <div class="cta"><a class="btn" href="#comecar">Ir para o pedido</a></div>
 </div></section>
 
@@ -674,9 +675,9 @@
 
 <footer><div class="wrap">
   <nav aria-label="Rodapé">
-    <span>Maquete vira filme · kit do INEMA</span>
-    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
-    <a href="https://github.com/inematds/maquete-vira-filme" target="_blank" rel="noopener">GitHub</a>
+    <span>Maquete vira filme · kit do ARCKHÉ AI</span>
+    <a class="arckhe" href="https://linnoff88-dev.github.io/arckhe-maquete-vira-filme" target="_blank" rel="noopener">ARCKHÉ AI</a>
+    <a href="https://github.com/linnoff88-dev/arckhe-maquete-vira-filme" target="_blank" rel="noopener">GitHub</a>
   </nav>
   <button class="tema" id="tema" type="button">Tema claro</button>
 </div></footer>

@@ -104,7 +104,7 @@ class Cenas(unittest.TestCase):
         d = json.load(open(os.path.join(RAIZ, "exemplos/a-ponte/cenas.json"), encoding="utf-8"))
         self.assertEqual(valida_cenas.valida(d), [])
 
-    def test_regras_de_cinema(self):
+    def test_regras_de_carckhe(self):
         d = json.load(open(os.path.join(RAIZ, "exemplos/a-ponte/cenas.json"), encoding="utf-8"))
         d["cenas"][1]["plano"] = d["cenas"][0]["plano"]   # dois planos iguais em seguida
         d["cenas"][2]["segundos"] = 9                     # cena longa demais
