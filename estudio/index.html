@@ -1,65 +1,4 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Estúdio do filme · maquete-vira-filme</title>
-<style>
-:root{--fundo:#0a0a14;--painel:#15151b;--linha:#26262f;--texto:#ececf1;--fraco:#9a9aa8;--am:#6C67BD;--ok:#4ade80}
-*{box-sizing:border-box}
-body{margin:0;background:var(--fundo);color:var(--texto);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:grid;grid-template-columns:230px 1fr;min-height:100vh}
-nav{border-right:1px solid var(--linha);padding:18px 14px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:6px}
-nav h1{font-size:16px;margin:0 0 14px;display:flex;gap:8px;align-items:center}
-nav h1 i{width:10px;height:10px;background:var(--am);display:inline-block;border-radius:2px}
-nav label{font-size:12px;color:var(--fraco)}
-nav input{width:100%}
-nav button.aba{all:unset;cursor:pointer;padding:8px 10px;border-radius:8px;display:flex;gap:10px;align-items:center}
-nav button.aba b{width:22px;height:22px;border-radius:6px;background:var(--linha);display:grid;place-items:center;font-size:12px}
-nav button.aba[aria-current=true]{background:var(--painel)}
-nav button.aba[aria-current=true] b{background:var(--am);color:#000}
-nav .rodape{margin-top:auto;font-size:12px;color:var(--fraco)}
-main{padding:26px 30px;max-width:1200px}
-h2{font-size:28px;margin:0 0 4px}
-.sub{color:var(--fraco);margin:0 0 20px}
-.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
-.cartao{background:var(--painel);border:1px solid var(--linha);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:8px}
-.cartao img,.cartao video{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;background:#000}
-.vazio{aspect-ratio:16/9;border:1px dashed var(--linha);border-radius:8px;display:grid;place-items:center;color:var(--fraco);font-size:13px;cursor:pointer}
-input,textarea,select{background:#0f0f14;color:var(--texto);border:1px solid var(--linha);border-radius:8px;padding:7px 9px;font:inherit}
-textarea{width:100%;min-height:60px;resize:vertical}
-button.b{background:var(--am);color:#000;border:0;border-radius:8px;padding:8px 12px;font-weight:600;cursor:pointer}
-button.s{background:transparent;color:var(--texto);border:1px solid var(--linha);border-radius:8px;padding:6px 10px;cursor:pointer}
-.linha{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.selo{font-size:12px;padding:2px 8px;border-radius:99px;background:var(--linha)}
-.selo.ok{background:var(--am);color:#000}
-.cena{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.passo{background:var(--painel);border:1px solid var(--linha);border-radius:12px;padding:16px;margin-bottom:14px}
-.passo h3{margin:0 0 6px}
-pre{white-space:pre-wrap;background:#0f0f14;border:1px solid var(--linha);border-radius:8px;padding:10px;font-size:13px;max-height:320px;overflow:auto}
-.ab{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.ab .esc{outline:3px solid var(--am)}
-.aviso{color:var(--fraco);font-size:13px}
-@media (max-width:760px){body{grid-template-columns:1fr}nav{position:static;height:auto}.cena,.ab{grid-template-columns:1fr}}
-</style>
-</head>
-<body>
-<nav>
-  <h1><i></i>Estúdio do filme</h1>
-  <label>Projeto</label>
-  <input id="titulo" aria-label="Nome do filme">
-  <div style="height:10px"></div>
-  <button class="aba" data-aba="personagens"><b>1</b>Personagens</button>
-  <button class="aba" data-aba="cenas"><b>2</b>Cenas</button>
-  <button class="aba" data-aba="estudio"><b>3</b>Estúdio</button>
-  <button class="aba" data-aba="final"><b>4</b>Filme final</button>
-  <button class="aba" data-aba="metodo"><b>?</b>Método e prompts</button>
-  <div class="rodape" id="salvo">●&nbsp;pronto</div>
-</nav>
-<main id="tela"></main>
-<input type="file" id="escolhe" hidden>
-<script>
-const $=s=>document.querySelector(s), esc=t=>String(t??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+<!DOCTYPE html> <html lang="pt-BR"> <head> <link rel="icon" href="/capa/favicon.ico" type="image/x-icon"> <meta charset="utf-8"> <meta name="viewport" content="width=device-width,initial-scale=1"> <title>Estúdio do filme · maquete-vira-filme</title> <style>:root{--fundo:#0a0a14;--painel:#15151b;--linha:#26262f;--texto:#ececf1;--fraco:#9a9aa8;--am:#6C67BD;--ok:#4ade80}*{box-sizing:border-box}body{margin:0;background:var(--fundo);color:var(--texto);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:grid;grid-template-columns:230px 1fr;min-height:100vh}nav{border-right:1px solid var(--linha);padding:18px 14px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:6px}nav h1{font-size:16px;margin:0 0 14px;display:flex;gap:8px;align-items:center}nav h1 i{width:10px;height:10px;background:var(--am);display:inline-block;border-radius:2px}nav label{font-size:12px;color:var(--fraco)}nav input{width:100%}nav button.aba{all:unset;cursor:pointer;padding:8px 10px;border-radius:8px;display:flex;gap:10px;align-items:center}nav button.aba b{width:22px;height:22px;border-radius:6px;background:var(--linha);display:grid;place-items:center;font-size:12px}nav button.aba[aria-current=true]{background:var(--painel)}nav button.aba[aria-current=true] b{background:var(--am);color:#000}nav .rodape{margin-top:auto;font-size:12px;color:var(--fraco)}main{padding:26px 30px;max-width:1200px}h2{font-size:28px;margin:0 0 4px}.sub{color:var(--fraco);margin:0 0 20px}.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}.cartao{background:var(--painel);border:1px solid var(--linha);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:8px}.cartao img,.cartao video{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;background:#000}.vazio{aspect-ratio:16/9;border:1px dashed var(--linha);border-radius:8px;display:grid;place-items:center;color:var(--fraco);font-size:13px;cursor:pointer}input,select,textarea{background:#0f0f14;color:var(--texto);border:1px solid var(--linha);border-radius:8px;padding:7px 9px;font:inherit}textarea{width:100%;min-height:60px;resize:vertical}button.b{background:var(--am);color:#000;border:0;border-radius:8px;padding:8px 12px;font-weight:600;cursor:pointer}button.s{background:0 0;color:var(--texto);border:1px solid var(--linha);border-radius:8px;padding:6px 10px;cursor:pointer}.linha{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.selo{font-size:12px;padding:2px 8px;border-radius:99px;background:var(--linha)}.selo.ok{background:var(--am);color:#000}.cena{display:grid;grid-template-columns:1fr 1fr;gap:12px}.passo{background:var(--painel);border:1px solid var(--linha);border-radius:12px;padding:16px;margin-bottom:14px}.passo h3{margin:0 0 6px}pre{white-space:pre-wrap;background:#0f0f14;border:1px solid var(--linha);border-radius:8px;padding:10px;font-size:13px;max-height:320px;overflow:auto}.ab{display:grid;grid-template-columns:1fr 1fr;gap:8px}.ab .esc{outline:3px solid var(--am)}.aviso{color:var(--fraco);font-size:13px}@media (max-width:760px){body{grid-template-columns:1fr}nav{position:static;height:auto}.ab,.cena{grid-template-columns:1fr}}</style> </head> <body> <nav> <h1><i></i>Estúdio do filme</h1> <label>Projeto</label> <input id="titulo" aria-label="Nome do filme"> <div style="height:10px"></div> <button class="aba" data-aba="personagens"><b>1</b>Personagens</button> <button class="aba" data-aba="cenas"><b>2</b>Cenas</button> <button class="aba" data-aba="estudio"><b>3</b>Estúdio</button> <button class="aba" data-aba="final"><b>4</b>Filme final</button> <button class="aba" data-aba="metodo"><b>?</b>Método e prompts</button> <div class="rodape" id="salvo">●&nbsp;pronto</div> </nav> <main id="tela"></main> <input type="file" id="escolhe" hidden> <script> const $=s=>document.querySelector(s), esc=t=>String(t??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 let P=null, M=null, aba="personagens", tSalva=null;
 const midia=c=>!c?"":(c.match(/\.(mp4|mov|webm|m4v)$/i)?`<video src="/${esc(c)}" controls muted preload="metadata"></video>`:`<img src="/${esc(c)}" alt="">`);
 async function carrega(){P=await (await fetch("/api/projeto")).json();M=await (await fetch("/api/metodo")).json();
@@ -169,7 +108,4 @@ function metodo(){
   document.querySelectorAll("[data-ed]").forEach(e=>e.oninput=()=>{P.prompts[e.dataset.ed]=e.value;salva()});
   document.querySelectorAll("[data-rs]").forEach(e=>e.onclick=()=>{delete P.prompts[e.dataset.rs];salva();mostra()});
 }
-carrega();
-</script>
-</body>
-</html>
+carrega(); </script> </body> </html> 

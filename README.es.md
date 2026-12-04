@@ -2,7 +2,7 @@
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
-[![maquete-vira-filme](guia/assets/capa/capa.png)](https://linnoff88-dev.github.io/arckhe-maquete-vira-filme/guia/es/)
+[![maquete-vira-filme](https://linnoff88-dev.github.io/arckhe-maquete-vira-filme/guia/)](https://linnoff88-dev.github.io/arckhe-maquete-vira-filme/guia/es/)
 
 ## Qué es
 
@@ -88,7 +88,7 @@ Medido aquí (Blender 4.0.2, solo CPU): las 4 escenas del ejemplo, con clips, en
 
 | kit | cuándo usar |
 |---|---|
-| [filme-blender-claude](https://github.com/linnoff88-dev/filme-blender-claude) | toda la película sale de Blender, en 3D, sin generador de video |
+| [filme-blender-claude](https://github.com/linnoff88-dev/arckhe-filme-blender-claude) | toda la película sale de Blender, en 3D, sin generador de video |
 | **maquete-vira-filme** (este) | película con aspecto de filmación real: Blender solo planifica, la IA da el visual |
 
 ## Licencia

@@ -88,7 +88,7 @@ Medido aqui (Blender 4.0.2, só CPU): as 4 cenas do exemplo, com clipes, em 57 s
 
 | kit | quando usar |
 |---|---|
-| [filme-blender-claude](https://github.com/linnoff88-dev/filme-blender-claude) | o filme inteiro sai do Blender, em 3D, sem gerador de vídeo |
+| [filme-blender-claude](https://github.com/linnoff88-dev/arckhe-filme-blender-claude) | o filme inteiro sai do Blender, em 3D, sem gerador de vídeo |
 | **maquete-vira-filme** (este) | filme com cara de filmagem real: o Blender só planeja, a IA dá o visual |
 
 ## Licença
