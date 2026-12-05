@@ -10,7 +10,7 @@
 Stop asking the video generator for the whole film. In this free kit, the method is **model becomes film**: Blender builds a gray model of each scene (camera, where each thing goes, timing), a sheet keeps each character's face, and the AI only paints over it. It includes:
 
 - **`blender/maquete.py`**: turns a `cenas.json` into the gray model, with one camera per scene, mannequins at real size, the frame of each scene, the same empty frame, and the gray clip;
-- **`ferramentas/valida_cenas.py`**: checks the carckhe rules before opening Blender (3 to 6 s per scene, never two identical shots in a row, early close-up, a jump that crosses the gap);
+- **`ferramentas/valida_cenas.py`**: checks the cinema rules before opening Blender (3 to 6 s per scene, never two identical shots in a row, early close-up, a jump that crosses the gap);
 - **`ferramentas/filme.py`**: clip from the frames, motion check strip, joins, assembly and sound (one soundtrack, one sound per impact, −16 LUFS), all in ffmpeg;
 - **the Film Studio** (`estudio/`): an app on your computer for characters, scenes, A/B starting frames, clips, cut list and the prompts;
 - **the 12 steps with ready-made prompts** in Portuguese (`PROMPTS.md`), from the character sheet to the sound.
@@ -29,7 +29,7 @@ Read the repository https://github.com/linnoff88-dev/arckhe-maquete-vira-filme (
 |---|---|---|---|
 | 1 | sheet for each character (front, back, face), generate several and lock one | prompt 01 in `PROMPTS.md`, in the image generator | 🧠 you |
 | 2 | write the scenes and the `cenas.json` | prompt 03 | 🧠 you + 🤖 Claude/Codex |
-| 3 | check the carckhe rules | `python3 ferramentas/valida_cenas.py cenas.json` | ⚙️ script |
+| 3 | check the cinema rules | `python3 ferramentas/valida_cenas.py cenas.json` | ⚙️ script |
 | 4 | build the gray model and approve one frame per scene | `blender -b --factory-startup -P blender/maquete.py -- cenas.json maquete/ --escala 0.5` | ⚙️ script + 🧠 you |
 | 5 | generate the gray clips (only after the OK) | the same command with `--clipes`, then `python3 ferramentas/filme.py clipe maquete/c1-clipe maquete/c1.mp4` | ⚙️ script |
 | 6 | photo of each scene's location (empty frame → real place) | prompt 04, in the image generator | 🧠 you |
@@ -58,7 +58,7 @@ All of this organized on one screen: `python3 estudio/servidor.py` and open http
 |---|---|
 | `blender/maquete.py` | `cenas.json` → frame, empty frame, JSON sheet and gray clip of each scene |
 | `exemplos/a-ponte/cenas.json` | example film: 4 scenes (a delivery woman and her dog flee the flood across the old bridge) |
-| `ferramentas/valida_cenas.py` | carckhe rules before Blender |
+| `ferramentas/valida_cenas.py` | cinema rules before Blender |
 | `ferramentas/filme.py` | `clipe`, `tira`, `pontas`, `junta`, `som` |
 | `metodo/metodo.json` | the 12 steps and the prompts (single source) |
 | `PROMPTS.md` | the same 12 steps to read and copy (generated from the JSON) |

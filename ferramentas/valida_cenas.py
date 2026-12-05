@@ -3,7 +3,7 @@
 
     python3 ferramentas/valida_cenas.py exemplos/a-ponte/cenas.json
 
-As regras são as de carckhe que salvam clipe pago:
+As regras são as de cinema que salvam clipe pago:
   - cada cena com id único, câmera (de, olha) e lente;
   - cena de 3 a 6 s (corte novo a cada 3–5 s deixa o filme vivo);
   - nunca dois planos iguais em seguida (parece erro de montagem);

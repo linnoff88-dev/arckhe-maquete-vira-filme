@@ -1,4 +1,35 @@
-<!DOCTYPE html> <html lang="pt-BR"> <head> <link rel="icon" href="/capa/favicon.ico" type="image/x-icon"> <meta charset="utf-8"> <meta name="viewport" content="width=device-width,initial-scale=1"> <title>Estúdio do filme · maquete-vira-filme</title> <style>:root{--fundo:#0a0a14;--painel:#15151b;--linha:#26262f;--texto:#ececf1;--fraco:#9a9aa8;--am:#6C67BD;--ok:#4ade80}*{box-sizing:border-box}body{margin:0;background:var(--fundo);color:var(--texto);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:grid;grid-template-columns:230px 1fr;min-height:100vh}nav{border-right:1px solid var(--linha);padding:18px 14px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:6px}nav h1{font-size:16px;margin:0 0 14px;display:flex;gap:8px;align-items:center}nav h1 i{width:10px;height:10px;background:var(--am);display:inline-block;border-radius:2px}nav label{font-size:12px;color:var(--fraco)}nav input{width:100%}nav button.aba{all:unset;cursor:pointer;padding:8px 10px;border-radius:8px;display:flex;gap:10px;align-items:center}nav button.aba b{width:22px;height:22px;border-radius:6px;background:var(--linha);display:grid;place-items:center;font-size:12px}nav button.aba[aria-current=true]{background:var(--painel)}nav button.aba[aria-current=true] b{background:var(--am);color:#000}nav .rodape{margin-top:auto;font-size:12px;color:var(--fraco)}main{padding:26px 30px;max-width:1200px}h2{font-size:28px;margin:0 0 4px}.sub{color:var(--fraco);margin:0 0 20px}.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}.cartao{background:var(--painel);border:1px solid var(--linha);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:8px}.cartao img,.cartao video{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;background:#000}.vazio{aspect-ratio:16/9;border:1px dashed var(--linha);border-radius:8px;display:grid;place-items:center;color:var(--fraco);font-size:13px;cursor:pointer}input,select,textarea{background:#0f0f14;color:var(--texto);border:1px solid var(--linha);border-radius:8px;padding:7px 9px;font:inherit}textarea{width:100%;min-height:60px;resize:vertical}button.b{background:var(--am);color:#000;border:0;border-radius:8px;padding:8px 12px;font-weight:600;cursor:pointer}button.s{background:0 0;color:var(--texto);border:1px solid var(--linha);border-radius:8px;padding:6px 10px;cursor:pointer}.linha{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.selo{font-size:12px;padding:2px 8px;border-radius:99px;background:var(--linha)}.selo.ok{background:var(--am);color:#000}.cena{display:grid;grid-template-columns:1fr 1fr;gap:12px}.passo{background:var(--painel);border:1px solid var(--linha);border-radius:12px;padding:16px;margin-bottom:14px}.passo h3{margin:0 0 6px}pre{white-space:pre-wrap;background:#0f0f14;border:1px solid var(--linha);border-radius:8px;padding:10px;font-size:13px;max-height:320px;overflow:auto}.ab{display:grid;grid-template-columns:1fr 1fr;gap:8px}.ab .esc{outline:3px solid var(--am)}.aviso{color:var(--fraco);font-size:13px}@media (max-width:760px){body{grid-template-columns:1fr}nav{position:static;height:auto}.ab,.cena{grid-template-columns:1fr}}</style> </head> <body> <nav> <h1><i></i>Estúdio do filme</h1> <label>Projeto</label> <input id="titulo" aria-label="Nome do filme"> <div style="height:10px"></div> <button class="aba" data-aba="personagens"><b>1</b>Personagens</button> <button class="aba" data-aba="cenas"><b>2</b>Cenas</button> <button class="aba" data-aba="estudio"><b>3</b>Estúdio</button> <button class="aba" data-aba="final"><b>4</b>Filme final</button> <button class="aba" data-aba="metodo"><b>?</b>Método e prompts</button> <div class="rodape" id="salvo">●&nbsp;pronto</div> </nav> <main id="tela"></main> <input type="file" id="escolhe" hidden> <script> const $=s=>document.querySelector(s), esc=t=>String(t??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+<!DOCTYPE html> <html lang="pt-BR"> <head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script> <link rel="icon" href="/capa/favicon.ico" type="image/x-icon"> <meta charset="utf-8"> <meta name="viewport" content="width=device-width,initial-scale=1"> <title>Estúdio do filme · maquete-vira-filme</title> <style>:root{--fundo:#0a0a14;--painel:#15151b;--linha:#26262f;--texto:#ececf1;--fraco:#9a9aa8;--am:#6C67BD;--ok:#4ade80}*{box-sizing:border-box}body{margin:0;background:var(--fundo);color:var(--texto);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:grid;grid-template-columns:230px 1fr;min-height:100vh}nav{border-right:1px solid var(--linha);padding:18px 14px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:6px}nav h1{font-size:16px;margin:0 0 14px;display:flex;gap:8px;align-items:center}nav h1 i{width:10px;height:10px;background:var(--am);display:inline-block;border-radius:2px}nav label{font-size:12px;color:var(--fraco)}nav input{width:100%}nav button.aba{all:unset;cursor:pointer;padding:8px 10px;border-radius:8px;display:flex;gap:10px;align-items:center}nav button.aba b{width:22px;height:22px;border-radius:6px;background:var(--linha);display:grid;place-items:center;font-size:12px}nav button.aba[aria-current=true]{background:var(--painel)}nav button.aba[aria-current=true] b{background:var(--am);color:#000}nav .rodape{margin-top:auto;font-size:12px;color:var(--fraco)}main{padding:26px 30px;max-width:1200px}h2{font-size:28px;margin:0 0 4px}.sub{color:var(--fraco);margin:0 0 20px}.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}.cartao{background:var(--painel);border:1px solid var(--linha);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:8px}.cartao img,.cartao video{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;background:#000}.vazio{aspect-ratio:16/9;border:1px dashed var(--linha);border-radius:8px;display:grid;place-items:center;color:var(--fraco);font-size:13px;cursor:pointer}input,select,textarea{background:#0f0f14;color:var(--texto);border:1px solid var(--linha);border-radius:8px;padding:7px 9px;font:inherit}textarea{width:100%;min-height:60px;resize:vertical}button.b{background:var(--am);color:#000;border:0;border-radius:8px;padding:8px 12px;font-weight:600;cursor:pointer}button.s{background:0 0;color:var(--texto);border:1px solid var(--linha);border-radius:8px;padding:6px 10px;cursor:pointer}.linha{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.selo{font-size:12px;padding:2px 8px;border-radius:99px;background:var(--linha)}.selo.ok{background:var(--am);color:#000}.cena{display:grid;grid-template-columns:1fr 1fr;gap:12px}.passo{background:var(--painel);border:1px solid var(--linha);border-radius:12px;padding:16px;margin-bottom:14px}.passo h3{margin:0 0 6px}pre{white-space:pre-wrap;background:#0f0f14;border:1px solid var(--linha);border-radius:8px;padding:10px;font-size:13px;max-height:320px;overflow:auto}.ab{display:grid;grid-template-columns:1fr 1fr;gap:8px}.ab .esc{outline:3px solid var(--am)}.aviso{color:var(--fraco);font-size:13px}@media (max-width:760px){body{grid-template-columns:1fr}nav{position:static;height:auto}.ab,.cena{grid-template-columns:1fr}}/* arckhe-reading-controls */html[data-theme=papel] body{background:#F6F1E7;color:#2A2620}html[data-theme=sepia] body{background:#ECE0C9;color:#43331F}html[data-theme=escuro] body{background:#0E0D14;color:#ECE6D9}html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> </head> <body> <nav> <h1><i></i>Estúdio do filme</h1> <label>Projeto</label> <input id="titulo" aria-label="Nome do filme"> <div style="height:10px"></div> <button class="aba" data-aba="personagens"><b>1</b>Personagens</button> <button class="aba" data-aba="cenas"><b>2</b>Cenas</button> <button class="aba" data-aba="estudio"><b>3</b>Estúdio</button> <button class="aba" data-aba="final"><b>4</b>Filme final</button> <button class="aba" data-aba="metodo"><b>?</b>Método e prompts</button> <div class="rodape" id="salvo">●&nbsp;pronto</div> </nav> <main id="tela"></main> <input type="file" id="escolhe" hidden> <script> const $=s=>document.querySelector(s), esc=t=>String(t??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 let P=null, M=null, aba="personagens", tSalva=null;
 const midia=c=>!c?"":(c.match(/\.(mp4|mov|webm|m4v)$/i)?`<video src="/${esc(c)}" controls muted preload="metadata"></video>`:`<img src="/${esc(c)}" alt="">`);
 async function carrega(){P=await (await fetch("/api/projeto")).json();M=await (await fetch("/api/metodo")).json();
@@ -57,8 +88,8 @@ function cenas(){
 function promptClipe(c){
   const herois=P.personagens.map((p,k)=>`Imagem ${k+1}: ${p.nome} (a ficha). ${(p.fatos||[]).join("; ")}.`).join("\n");
   const acao=/salt|cai|corr|queda|pul/i.test(c.acao||"");
-  return acao?`Uma tomada de um filme com atores reais, filmada numa câmera de carckhe de verdade. Hiper-realista. Nada de animação ou cara de videogame. O vídeo começa na imagem inicial e continua dela.\n${herois}\n${c.acao}\n[movimento por movimento, com peso e velocidade reais]. Aos [N] segundos, [o grande momento].\nCÂMERA: [lente e movimento]. Plano: ${c.plano||"[plano]"}. Borrão de movimento real, grão fino.\nSOM: [os sons]. Sem música. Sem fala. Sem texto na tela. Duração: ${c.segundos||5} s.`
-  :`Uma tomada de um filme com atores reais, filmada numa câmera de carckhe de verdade. Hiper-realista. Nada de animação ou cara de videogame.\nO QUE É CADA REFERÊNCIA\n- Vídeo 1: maquete cinza. Use SÓ para a câmera, o enquadramento e o tempo. As figuras cinzas são bonecos de marcação: não copie o jeito deles.\n${herois}\n- Última imagem: o lugar e o visual.\nA ATUAÇÃO\n${c.acao}\n[pés, braços, respiração, rosto, roupa]. Plano: ${c.plano||"[plano]"}.\nCÂMERA: [lente], [profundidade de campo], borrão de movimento real, grão fino.\nSOM: [os sons do lugar]. Sem música. Sem fala. Sem texto na tela. Duração: ${c.segundos||5} s.`;
+  return acao?`Uma tomada de um filme com atores reais, filmada numa câmera de cinema de verdade. Hiper-realista. Nada de animação ou cara de videogame. O vídeo começa na imagem inicial e continua dela.\n${herois}\n${c.acao}\n[movimento por movimento, com peso e velocidade reais]. Aos [N] segundos, [o grande momento].\nCÂMERA: [lente e movimento]. Plano: ${c.plano||"[plano]"}. Borrão de movimento real, grão fino.\nSOM: [os sons]. Sem música. Sem fala. Sem texto na tela. Duração: ${c.segundos||5} s.`
+  :`Uma tomada de um filme com atores reais, filmada numa câmera de cinema de verdade. Hiper-realista. Nada de animação ou cara de videogame.\nO QUE É CADA REFERÊNCIA\n- Vídeo 1: maquete cinza. Use SÓ para a câmera, o enquadramento e o tempo. As figuras cinzas são bonecos de marcação: não copie o jeito deles.\n${herois}\n- Última imagem: o lugar e o visual.\nA ATUAÇÃO\n${c.acao}\n[pés, braços, respiração, rosto, roupa]. Plano: ${c.plano||"[plano]"}.\nCÂMERA: [lente], [profundidade de campo], borrão de movimento real, grão fino.\nSOM: [os sons do lugar]. Sem música. Sem fala. Sem texto na tela. Duração: ${c.segundos||5} s.`;
 }
 function estudio(){
   $("#tela").innerHTML=`<h2>Estúdio</h2><p class="sub">Por cena: duas opções de quadro inicial (escolha uma), o clipe, a tira de conferência e as notas. "Copiar o prompt do clipe" monta o pedido com as fichas e a ação. Ação grande (salto, queda, corrida) sai pelo quadro inicial; close sai com a maquete como referência de câmera.</p>
@@ -108,4 +139,45 @@ function metodo(){
   document.querySelectorAll("[data-ed]").forEach(e=>e.oninput=()=>{P.prompts[e.dataset.ed]=e.value;salva()});
   document.querySelectorAll("[data-rs]").forEach(e=>e.onclick=()=>{delete P.prompts[e.dataset.rs];salva();mostra()});
 }
-carrega(); </script> </body> </html> 
+carrega(); </script> <script> (function () {
+  try {
+    var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+    var p = {};
+    try { var raw = localStorage.getItem('arckhe.prefs');
+      if (raw) { var j = JSON.parse(raw); if (j && typeof j === 'object') p = j; } } catch (e) {}
+    var html = document.documentElement;
+    function set(k, v) { p[k] = v; try { localStorage.setItem('arckhe.prefs', JSON.stringify(p)); } catch (e) {} apply(); }
+    function apply() {
+      var t = p.theme || DEF.theme; if (t === 'dark') t = 'escuro';
+      var f = p.font || DEF.font; var s = p.fontScale || DEF.fontScale; var w = p.lineWidth || DEF.lineWidth;
+      html.setAttribute('data-theme', t);
+      try { html.style.colorScheme = (t === 'escuro') ? 'dark' : 'light'; } catch (e) {}
+      html.setAttribute('data-font', f);
+      html.setAttribute('data-fontscale', String(s));
+      html.setAttribute('data-line-width', String(w));
+      var sel = '[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]';
+      document.querySelectorAll(sel).forEach(function (b) {
+        var key, val;
+        if (b.hasAttribute('data-arckhe-set-theme')) { key = 'theme'; val = b.getAttribute('data-arckhe-set-theme'); }
+        else if (b.hasAttribute('data-arckhe-set-font')) { key = 'font'; val = b.getAttribute('data-arckhe-set-font'); }
+        else if (b.hasAttribute('data-arckhe-set-fontscale')) { key = 'fontScale'; val = b.getAttribute('data-arckhe-set-fontscale'); }
+        else { key = 'lineWidth'; val = b.getAttribute('data-arckhe-set-linewidth'); }
+        var cur = p[key] != null ? String(p[key]) : String(DEF[key]);
+        if (key === 'theme' && cur === 'dark') cur = 'escuro';
+        var on = cur === String(val);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.classList.toggle('is-active', on);
+      });
+    }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]');
+      if (!b) return;
+      if (b.hasAttribute('data-arckhe-set-theme')) set('theme', b.getAttribute('data-arckhe-set-theme'));
+      else if (b.hasAttribute('data-arckhe-set-font')) set('font', b.getAttribute('data-arckhe-set-font'));
+      else if (b.hasAttribute('data-arckhe-set-fontscale')) set('fontScale', +b.getAttribute('data-arckhe-set-fontscale'));
+      else set('lineWidth', +b.getAttribute('data-arckhe-set-linewidth'));
+    });
+    apply();
+  } catch (err) {}
+})(); </script>
+</body> </html> 
